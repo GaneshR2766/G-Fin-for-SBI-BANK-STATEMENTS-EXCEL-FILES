@@ -952,6 +952,70 @@ details.card .body .btn { margin-top: 12px; }
   font-size: 13.5px;
 }
 
+
+/* ---------- Unified Search (Summary & Hand Cash) ---------- */
+.sumsearch { order: 0; padding: 18px 20px; }
+.sumsearch-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.sumsearch-results {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-elevated);
+  overflow: hidden;
+  max-height: min(56dvh, 460px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sumsearch-results[hidden] { display: none; }
+.sum-res-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.16s ease;
+}
+.sum-res-item:last-child { border-bottom: 0; }
+.sum-res-item:hover { background: var(--sunken); }
+.sum-res-title {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.sum-res-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 7px;
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--ink2);
+}
+.sum-res-note {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink);
+  opacity: 0.88;
+}
+.sum-res-jump {
+  margin-top: 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--focus);
+  text-align: left;
+}
+.cashlist .search { margin-top: 10px; }
+
 /* ---------- Transactions & Hand Cash Ledger ---------- */
 .txs, .cashlist {
   padding: 0;
@@ -2033,6 +2097,19 @@ dialog .small {
 
   <div class="main">
 
+    <!-- Unified Search (Summary) -->
+    <section class="card sumsearch needs-wb" data-panel="summary" aria-labelledby="sumSearchTitle">
+      <div class="sumsearch-head">
+        <h2 id="sumSearchTitle">Search all records</h2>
+        <span class="count" id="sumSearchCount">Bank &amp; Hand cash</span>
+      </div>
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="field" id="sumSearch" type="search" placeholder="Search bank, hand cash, notes, categories or amount" aria-label="Search all bank and hand cash records">
+      </div>
+      <div class="sumsearch-results" id="sumSearchResults" hidden></div>
+    </section>
+
     <!-- Balances -->
     <section class="balances needs-wb" data-panel="summary" aria-label="Balances">
       <div class="bal-total"><span class="fig-label">Total money</span><b id="totalBal">₹0.00</b><span class="fig-sub" id="totalSub">Bank and hand cash together</span></div>
@@ -2139,6 +2216,10 @@ dialog .small {
       <div class="txs-head">
         <div class="txs-top"><h2 id="cashTitle">Hand cash ledger</h2><span class="count" id="cashCount">0 entries</span></div>
         <div class="cash-bal">Balance in hand: <b id="cashBal">₹0.00</b></div>
+        <div class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="field" id="cashSearch" type="search" placeholder="Search notes, category, type or amount" aria-label="Search hand cash entries">
+        </div>
       </div>
       <div class="txlist" id="cashBody"></div>
     </section>
@@ -2533,7 +2614,7 @@ function render(){
  const tot=Math.max(0,dSum)+Math.max(0,cSum);
  $("barOut").style.flexBasis=tot?(Math.max(0,dSum)/tot*100)+"%":"0%";
  $("barIn").style.flexBasis=tot?(Math.max(0,cSum)/tot*100)+"%":"0%";
- renderBalances();renderCash();renderAnalysis();
+ renderBalances();renderCash();renderAnalysis();renderSummarySearch();
  chrome();
 }
 function editNote(r){
@@ -2721,6 +2802,94 @@ $("connectBtn").onclick=async()=>{
  }catch(err){if(err.name!=="AbortError")setStatus("dbStatus","Could not connect: "+err.message);}
 };
 $("search").oninput=render;
+if($("cashSearch"))$("cashSearch").oninput=renderCash;
+if($("sumSearch"))$("sumSearch").oninput=renderSummarySearch;
+
+function renderSummarySearch(){
+ const inp=$("sumSearch"),box=$("sumSearchResults"),cnt=$("sumSearchCount");
+ if(!inp||!box||!cnt)return;
+ const rawQ=inp.value.trim(),q=rawQ.toLowerCase();
+ if(!q){
+  box.hidden=true;box.textContent="";
+  const bankTotal=rows.filter(r=>!isSplit(r)).length;
+  cnt.textContent=(bankTotal+cash.length)+" total records";
+  return;
+ }
+ const hits=[];
+ rows.filter(r=>!isSplit(r)).forEach((r,i)=>{
+  const kids=splitChildren(r["Record ID"]);
+  const hay=(Object.values(r).join(" ")+" "+catLabel(r["Category"])+" "+kids.map(c=>Object.values(c).join(" ")+" "+catLabel(c["Category"])).join(" ")).toLowerCase();
+  if(!hay.includes(q))return;
+  const d=Number(r["Debit"])||0,c=Number(r["Credit"])||0;
+  const t=parseDateLoose(r["Transaction Date"])??parseDateLoose(r["Entry Date"])??0;
+  hits.push({
+   tab:"bank",
+   t,
+   i,
+   title:r["Details"]?String(r["Details"]):"Manual bank entry",
+   dateTxt:r["Transaction Date"]?fmtDate(r["Transaction Date"]):(r["Entry Date"]?"Entered "+fmtDate(r["Entry Date"]):""),
+   badge:String(r["Source"]||"Bank"),
+   isOut:d>0,
+   amt:d>0?d:c,
+   cat:r["Category"]?catLabel(r["Category"]):"",
+   note:r["Notes"]?String(r["Notes"]):""
+  });
+ });
+ cash.forEach((e,i)=>{
+  const k=cashKind(e["Type"]);
+  const hay=[e["Date"],fmtDate(e["Date"]),e["Type"],CASH_LABEL[k],e["Amount"],e["Note"],e["Category"],catLabel(e["Category"])].join(" ").toLowerCase();
+  if(!hay.includes(q))return;
+  const t=parseDateLoose(e["Date"])??0;
+  hits.push({
+   tab:"cash",
+   t,
+   i,
+   title:e["Note"]?String(e["Note"]):CASH_LABEL[k],
+   dateTxt:e["Date"]?fmtDate(e["Date"]):"",
+   badge:"Hand cash · "+CASH_LABEL[k],
+   isOut:k==="out",
+   amt:Number(e["Amount"])||0,
+   cat:e["Category"]?catLabel(e["Category"]):"",
+   note:""
+  });
+ });
+ hits.sort((a,b)=>b.t-a.t||b.i-a.i);
+ cnt.textContent=hits.length+(hits.length===1?" match":" matches");
+ box.textContent="";box.hidden=false;
+ if(!hits.length){
+  const empty=document.createElement("div");empty.className="empty-state";empty.style.padding="24px 16px";
+  const b=document.createElement("b");b.textContent="No matching records";
+  const s=document.createElement("span");s.textContent="Nothing in Bank or Hand cash matches “"+rawQ+"”.";
+  empty.append(b,s);box.appendChild(empty);return;
+ }
+ const frag=document.createDocumentFragment();
+ hits.slice(0,40).forEach(h=>{
+  const item=document.createElement("div");item.className="sum-res-item";
+  const left=document.createElement("div");
+  const title=document.createElement("div");title.className="sum-res-title";title.textContent=h.title;
+  left.appendChild(title);
+  const meta=document.createElement("div");meta.className="sum-res-meta";
+  if(h.dateTxt){const sp=document.createElement("span");sp.textContent=h.dateTxt;meta.appendChild(sp)}
+  const pill=document.createElement("span");pill.className="pill"+(h.tab==="bank"?" bank":(h.isOut?" out":""));pill.textContent=h.badge;meta.appendChild(pill);
+  if(h.cat){const cp=document.createElement("span");cp.className="pill";cp.textContent=h.cat;meta.appendChild(cp)}
+  left.appendChild(meta);
+  if(h.note){const nt=document.createElement("div");nt.className="sum-res-note";nt.textContent="Note: "+h.note;left.appendChild(nt)}
+  const jump=document.createElement("button");jump.type="button";jump.className="sum-res-jump";
+  jump.textContent=h.tab==="bank"?"View in Bank tab →":"View in Hand cash tab →";
+  jump.onclick=()=>{
+   if(h.tab==="bank"){$("search").value=rawQ;render();setTab("bank")}
+   else{if($("cashSearch"))$("cashSearch").value=rawQ;render();setTab("cash")}
+  };
+  left.appendChild(jump);
+  const right=document.createElement("div");right.className="tx-amt";
+  const a=document.createElement("span");a.className="a "+(h.isOut?"out":"in");
+  a.textContent=(h.isOut?"−":"+")+money(h.amt);
+  right.appendChild(a);
+  item.append(left,right);frag.appendChild(item);
+ });
+ box.appendChild(frag);
+}
+
 
 async function runStatementImport(explicitPassword){
  const f=$("statementFile").files[0];if(!f){toast("Choose a statement file first.","warn");return}
@@ -2956,19 +3125,26 @@ function renderBalances(){
 }
 function renderCash(){
  const body=$("cashBody");body.textContent="";
+ const q=($("cashSearch")?$("cashSearch").value:"").trim().toLowerCase();
  const list=cash.map((e,i)=>({e,i,t:parseDateLoose(e["Date"])??0})).sort((a,b)=>a.t-b.t||a.i-b.i);
  let bal=0;
  list.forEach(x=>{x.k=cashKind(x.e["Type"]);x.s=x.k==="out"?-x.e["Amount"]:x.e["Amount"];bal+=x.s;x.bal=bal});
  $("cashBal").textContent=money(bal);
- $("cashCount").textContent=cash.length+(cash.length===1?" entry":" entries");
- if(!list.length){
+ const filtered=q?list.filter(x=>{
+  const e=x.e;
+  const hay=[e["Date"],fmtDate(e["Date"]),e["Type"],CASH_LABEL[x.k],e["Amount"],e["Note"],e["Category"],catLabel(e["Category"])].join(" ").toLowerCase();
+  return hay.includes(q);
+ }):list;
+ $("cashCount").textContent=q?filtered.length+" of "+cash.length+" entries":cash.length+(cash.length===1?" entry":" entries");
+ if(!filtered.length){
   const e=document.createElement("div");e.className="empty-state";
-  const b=document.createElement("b");b.textContent="No hand cash entries yet";
-  const p=document.createElement("span");p.textContent="Add cash in, cash out or an ATM withdrawal. Use any date, past or present.";
+  const b=document.createElement("b");const p=document.createElement("span");
+  if(q){b.textContent="No hand cash entries found";p.textContent="Nothing matches “"+$("cashSearch").value+"”. Try a different note, category or amount."}
+  else{b.textContent="No hand cash entries yet";p.textContent="Add cash in, cash out or an ATM withdrawal. Use any date, past or present."}
   e.appendChild(b);e.appendChild(p);body.appendChild(e);return;
  }
  const frag=document.createDocumentFragment();
- const desc=list.slice().reverse();
+ const desc=filtered.slice().reverse();
  let i=0;
  while(i<desc.length){
   const dkey=desc[i].e["Date"];let j=i,net=0;
@@ -2976,7 +3152,7 @@ function renderCash(){
   const head=document.createElement("div");head.className="day";
   const l=document.createElement("span");
   l.textContent=desc[i].t?new Date(desc[i].t).toLocaleDateString("en-IN",{weekday:"short",day:"2-digit",month:"short",year:"numeric"}):"No date";
-  const r=document.createElement("span");r.textContent=(net<0?"\u2212":"+")+money(Math.abs(net));
+  const r=document.createElement("span");r.textContent=(net<0?"−":"+")+money(Math.abs(net));
   head.appendChild(l);head.appendChild(r);frag.appendChild(head);
   for(let k=i;k<j;k++)frag.appendChild(cashRow(desc[k]));
   i=j;
