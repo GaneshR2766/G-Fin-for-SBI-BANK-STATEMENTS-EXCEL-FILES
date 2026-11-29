@@ -953,6 +953,213 @@ details.card .body .btn { margin-top: 12px; }
 }
 
 
+
+/* ---------- Interactive Drill-Down & Actionable Elements ---------- */
+.clickable-row {
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.14s var(--ease-spring);
+}
+.clickable-row:hover { background: var(--sunken); }
+.clickable-row:active { transform: scale(0.992); }
+
+.donut-legend li {
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 9px 8px;
+  margin: 0 -8px;
+  transition: background 0.16s ease, transform 0.14s ease;
+}
+.donut-legend li:hover { background: var(--sunken); }
+.donut-legend li:active { transform: scale(0.985); }
+.donut-chevron {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink3);
+}
+
+.toplist li {
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 11px 8px;
+  margin: 0 -8px;
+  transition: background 0.16s ease;
+}
+.toplist li:hover { background: var(--sunken); }
+
+.tx { cursor: pointer; }
+.tx-title-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pill.clickable {
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.12s ease;
+}
+.pill.clickable:hover { filter: brightness(0.94); }
+.pill.clickable:active { transform: scale(0.95); }
+
+.bal-card-link {
+  cursor: pointer;
+  border-radius: var(--r-md);
+  padding: 6px 8px;
+  margin: -6px -8px;
+  transition: background 0.16s ease;
+}
+.bal-card-link:hover { background: var(--sunken); }
+
+.an-stat-link {
+  cursor: pointer;
+  transition: transform 0.15s var(--ease-spring), border-color 0.16s ease, background 0.16s ease;
+}
+.an-stat-link:hover {
+  border-color: var(--focus);
+  transform: translateY(-1px);
+}
+
+/* Detail & Category Drill-Down Dialog */
+#detailDialog {
+  width: min(540px, calc(100% - 24px));
+  max-height: 86dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.det-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.det-title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+.det-icon-btn {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--sunken);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: background 0.15s ease, transform 0.14s var(--ease-spring);
+}
+.det-icon-btn:hover { background: var(--line-strong); }
+.det-icon-btn:active { transform: scale(0.92); }
+.det-icon-btn[hidden] { display: none; }
+.det-hero {
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--sunken);
+  border: 1px solid var(--line);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.det-hero b {
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.det-hero b.out { color: var(--out); }
+.det-hero b.in { color: var(--in); }
+.det-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.det-kv {
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.det-kv span {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink2);
+  margin-bottom: 2px;
+}
+.det-kv b {
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.det-raw {
+  padding: 11px 13px;
+  border-radius: var(--r-sm);
+  background: var(--sunken);
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink2);
+  overflow-wrap: anywhere;
+  margin-bottom: 14px;
+}
+.det-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.det-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  max-height: 48dvh;
+  overflow-y: auto;
+}
+.det-list-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.det-list-item:hover {
+  background: var(--sunken);
+  border-color: var(--focus);
+}
+.det-list-item .t {
+  font-weight: 600;
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+}
+.det-list-item .m {
+  font-size: 11.5px;
+  color: var(--ink2);
+  margin-top: 2px;
+}
+.det-list-item .a {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  align-self: center;
+}
+.det-list-item .a.out { color: var(--out); }
+.det-list-item .a.in { color: var(--in); }
+@media (max-width: 600px) {
+  #detailDialog {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
 /* ---------- Unified Search (Summary & Hand Cash) ---------- */
 .sumsearch { order: 0; padding: 18px 20px; }
 .sumsearch-head {
@@ -2312,6 +2519,22 @@ dialog .small {
   </form>
 </dialog>
 
+<dialog id="detailDialog" aria-labelledby="detailTitle">
+  <div class="det-header">
+    <button type="button" class="det-icon-btn" id="detailBack" aria-label="Back to category" title="Back" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="det-title-wrap">
+      <h3 id="detailTitle">Details</h3>
+      <p class="small" id="detailSub" style="margin:2px 0 0"></p>
+    </div>
+    <button type="button" class="det-icon-btn" id="detailClose" aria-label="Close" title="Close">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div id="detailBody"></div>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx-populate@1.21.0/browser/xlsx-populate.min.js"></script>
 <script>
@@ -2534,6 +2757,16 @@ function txRow(r){
  if(hasC){const a=document.createElement("span");a.className="a in";a.textContent="+"+money(r["Credit"]);amt.appendChild(a)}
  if(r["Bank Balance"]!==""&&r["Bank Balance"]!=null){const b=document.createElement("span");b.className="bal";b.textContent="Balance "+money(r["Bank Balance"]);amt.appendChild(b)}
  el.appendChild(amt);
+ title.classList.add("tx-title-link");
+ meta.querySelectorAll(".pill").forEach(p=>{
+  p.classList.add("clickable");
+  p.title="Filter by "+p.textContent;
+  p.onclick=ev=>{ev.stopPropagation();$("search").value=p.textContent;render();toast("Filtered by "+p.textContent)};
+ });
+ el.addEventListener("click",ev=>{
+  if(ev.target.closest("button,a,input,select"))return;
+  openBankDetail(r);
+ });
  return el;
 }
 
@@ -2550,9 +2783,18 @@ function parseDateLoose(v){
  if(m){const mo=MONTHS.indexOf(m[2].slice(0,3).toLowerCase());if(mo>=0){let y=+m[3];if(y<100)y+=2000;return new Date(y,mo,+m[1]).getTime()}}
  return null;
 }
+function normBankDetail(det){
+ return String(det??"").replace(/\s+/g,"").toLowerCase();
+}
+function extractUpiRef(det,ref){
+ const r=String(ref??"").trim().replace(/^0+$/,"");
+ if(r)return r;
+ const m=String(det??"").replace(/\s+/g,"").match(/UPI\/(?:DR|CR)\/(\d{8,})/i);
+ return m?m[1]:"";
+}
 function dupKey(d,det,db,cr,ref){
  const pd=parseDateLoose(d);
- return [pd===null?String(d??"").trim():pd,String(det??"").replace(/\s+/g," ").trim().toLowerCase(),Number(db)||0,Number(cr)||0,String(ref??"").trim().replace(/^0+$/,"")].join("|");
+ return [pd===null?String(d??"").trim():pd,normBankDetail(det),Number(db)||0,Number(cr)||0,extractUpiRef(det,ref)].join("|");
 }
 function cleanRows(){
  let junk=0,dup=0,flags=0;const seen=new Map(),out=[];
@@ -2563,6 +2805,10 @@ function cleanRows(){
    const k=dupKey(r["Transaction Date"],r["Details"],r["Debit"],r["Credit"],r["Reference No"])+"|"+(Number(r["Bank Balance"])||0);
    if(seen.has(k)){
     const canonical=seen.get(k),keptKids=splitChildren(canonical["Record ID"]);
+    if(!canonical["Notes"]&&r["Notes"])canonical["Notes"]=r["Notes"];
+    else if(canonical["Notes"]&&r["Notes"]&&!String(canonical["Notes"]).includes(String(r["Notes"])))canonical["Notes"]+="; "+r["Notes"];
+    if(!canonical["Category"]&&r["Category"])canonical["Category"]=r["Category"];
+    if(!canonical["Match Status"]&&r["Match Status"])canonical["Match Status"]=r["Match Status"];
     if(kids.length&&!keptKids.length)kids.forEach(child=>child["Parent Record ID"]=canonical["Record ID"]);
     dup++;continue;
    }
@@ -2824,6 +3070,7 @@ function renderSummarySearch(){
   const t=parseDateLoose(r["Transaction Date"])??parseDateLoose(r["Entry Date"])??0;
   hits.push({
    tab:"bank",
+   rawBank:r,
    t,
    i,
    title:r["Details"]?String(r["Details"]):"Manual bank entry",
@@ -2842,6 +3089,7 @@ function renderSummarySearch(){
   const t=parseDateLoose(e["Date"])??0;
   hits.push({
    tab:"cash",
+   rawCash:e,
    t,
    i,
    title:e["Note"]?String(e["Note"]):CASH_LABEL[k],
@@ -2876,7 +3124,8 @@ function renderSummarySearch(){
   if(h.note){const nt=document.createElement("div");nt.className="sum-res-note";nt.textContent="Note: "+h.note;left.appendChild(nt)}
   const jump=document.createElement("button");jump.type="button";jump.className="sum-res-jump";
   jump.textContent=h.tab==="bank"?"View in Bank tab →":"View in Hand cash tab →";
-  jump.onclick=()=>{
+  jump.onclick=ev=>{
+   ev.stopPropagation();
    if(h.tab==="bank"){$("search").value=rawQ;render();setTab("bank")}
    else{if($("cashSearch"))$("cashSearch").value=rawQ;render();setTab("cash")}
   };
@@ -2885,6 +3134,11 @@ function renderSummarySearch(){
   const a=document.createElement("span");a.className="a "+(h.isOut?"out":"in");
   a.textContent=(h.isOut?"−":"+")+money(h.amt);
   right.appendChild(a);
+  item.classList.add("clickable-row");
+  item.onclick=()=>{
+   if(h.rawBank)openBankDetail(h.rawBank);
+   else if(h.rawCash)openCashDetail(h.rawCash);
+  };
   item.append(left,right);frag.appendChild(item);
  });
  box.appendChild(frag);
@@ -3188,6 +3442,11 @@ function cashRow(x){
  const a=document.createElement("span");a.className="a "+(x.k==="out"?"out":"in");a.textContent=(x.k==="out"?"\u2212":"+")+money(x.e["Amount"]);amt.appendChild(a);
  const b=document.createElement("span");b.className="bal";b.textContent="Balance "+money(x.bal);amt.appendChild(b);
  el.appendChild(amt);
+ el.classList.add("clickable-row");
+ el.addEventListener("click",ev=>{
+  if(ev.target.closest("button,a,input,select"))return;
+  openCashDetail(x.e,x.bal);
+ });
  return el;
 }
 $("cashAddBtn").onclick=()=>{
@@ -3216,8 +3475,8 @@ function anEntries(scope){
    parts.forEach(part=>{
     const d=Number(part["Debit"])||0,c=Number(part["Credit"])||0;
     const label=String(part["Notes"]||part["Details"]||r["Details"]||"Bank entry"),cat=String(part["Category"]||"").trim();
-    if(d>0)out.push({t:dayMs(t),amt:d,kind:"out",src:"bank",label,cat});
-    if(c>0)out.push({t:dayMs(t),amt:c,kind:"in",src:"bank",label,cat});
+    if(d>0)out.push({t:dayMs(t),amt:d,kind:"out",src:"bank",label,cat,rawBank:r,rawPart:part});
+    if(c>0)out.push({t:dayMs(t),amt:c,kind:"in",src:"bank",label,cat,rawBank:r,rawPart:part});
    });
   });
  }
@@ -3226,8 +3485,8 @@ function anEntries(scope){
    const t=parseDateLoose(e["Date"]),k=cashKind(e["Type"]),a=Number(e["Amount"])||0;
    if(t===null||a<=0)return;
    const label=String(e["Note"]||CASH_LABEL[k]),cat=String(e["Category"]||"").trim();
-   if(k==="out")out.push({t:dayMs(t),amt:a,kind:"out",src:"hand",label,cat});
-   else if(k==="in")out.push({t:dayMs(t),amt:a,kind:"in",src:"hand",label,cat});
+   if(k==="out")out.push({t:dayMs(t),amt:a,kind:"out",src:"hand",label,cat,rawCash:e});
+   else if(k==="in")out.push({t:dayMs(t),amt:a,kind:"in",src:"hand",label,cat,rawCash:e});
    else{
     const m=out.find(x=>x.src==="bank"&&x.kind==="out"&&!x.used&&x.amt===a&&Math.abs(x.t-dayMs(t))<=3*864e5);
     if(m)m.used=true;
@@ -3297,10 +3556,12 @@ function renderAnalysis(){
   const d=document.createElement("i");d.className="dot "+e.src;
   const m=document.createElement("span");m.className="tl-main";
   const b=document.createElement("b");b.textContent=e.label;
-  const sm=document.createElement("small");sm.textContent=new Date(e.t).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+  const sm=document.createElement("small");sm.textContent=new Date(e.t).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})+(e.cat?" · "+catLabel(e.cat):"");
   m.appendChild(b);m.appendChild(sm);
   const a=document.createElement("span");a.className="tl-amt";a.textContent=money(e.amt);
-  li.appendChild(d);li.appendChild(m);li.appendChild(a);top.appendChild(li);
+  li.appendChild(d);li.appendChild(m);li.appendChild(a);
+  li.onclick=()=>openAnalysisEntryDetail(e);
+  top.appendChild(li);
  });
  renderDonutSummary(outs,spent,"cs","spending");
  renderDonutSummary(ins,got,"inc","income");
@@ -3343,10 +3604,19 @@ function renderDonutSummary(entries,total,prefix,kind){
   const li=document.createElement("li");
   const dot=document.createElement("i");dot.className="donut-dot";dot.style.background=palette[i%palette.length];
   const nm=document.createElement("span");nm.className="donut-name";nm.textContent=o.g==="Not set"?"Not set (no category)":o.g;
+  const chev=document.createElement("span");chev.className="donut-chevron";chev.textContent="›";nm.appendChild(chev);
   const val=document.createElement("span");val.className="donut-value";val.textContent=money(o.total);
-  const pct=document.createElement("small");pct.textContent=(o.total/total*100).toFixed(1)+"%";val.appendChild(pct);
+  const pct=document.createElement("small");pct.textContent=(o.total/total*100).toFixed(1)+"% · "+o.n+(o.n===1?" item":" items");val.appendChild(pct);
   li.append(dot,nm,val);
-  li.setAttribute("aria-label",nm.textContent+": "+money(o.total)+", "+(o.total/total*100).toFixed(1)+" percent of "+kind);
+  li.setAttribute("aria-label",nm.textContent+": "+money(o.total)+", "+(o.total/total*100).toFixed(1)+" percent of "+kind+". Tap to view transactions.");
+  li.onclick=()=>{
+   const matching=entries.filter(e=>{
+    const raw=String(e.cat||"").trim();
+    const g=raw?raw.split(CAT_SEP)[0].trim():"Not set";
+    return g===o.g;
+   }).sort((a,b)=>b.t-a.t||b.amt-a.amt);
+   openCategoryDrilldown(o.g,o.total,kind,matching);
+  };
   ul.appendChild(li);
  });
  $(prefix+"Note").textContent="Each colour represents a "+(kind==="spending"?"spending":"income")+" category. Entries without a category are grouped under “Not set”.";
@@ -3415,6 +3685,236 @@ function doClear(resetManual){
 $("clearForm").addEventListener("submit",e=>{e.preventDefault();doClear($("clearReset").checked);$("clearDialog").close()});
 $("clearCancel").onclick=()=>$("clearDialog").close();
 $("clearDialog").addEventListener("click",e=>{if(e.target===$("clearDialog"))$("clearDialog").close()});
+
+
+/* ---------- Interactive Drill-Down & Detail Modal Engine ---------- */
+let detailBackFn = null;
+function showDetailModal(title, sub, buildFn, onBack){
+ const dlg = $("detailDialog"), body = $("detailBody"), backBtn = $("detailBack");
+ $("detailTitle").textContent = title;
+ $("detailSub").textContent = sub || "";
+ body.textContent = "";
+ buildFn(body);
+ detailBackFn = onBack || null;
+ backBtn.hidden = !detailBackFn;
+ if(!dlg.open && typeof dlg.showModal === "function") dlg.showModal();
+ dlg.scrollTop = 0;
+}
+$("detailClose").onclick = () => { detailBackFn = null; $("detailDialog").close(); };
+$("detailBack").onclick = () => { if(detailBackFn) detailBackFn(); };
+$("detailDialog").addEventListener("click", e => {
+ if(e.target === $("detailDialog")){ detailBackFn = null; $("detailDialog").close(); }
+});
+
+function openAnalysisEntryDetail(e, onBack){
+ if(e.rawBank) openBankDetail(e.rawBank, onBack);
+ else if(e.rawCash) openCashDetail(e.rawCash, null, onBack);
+}
+
+function openCategoryDrilldown(groupName, groupTotal, kind, matchingEntries){
+ const label = groupName === "Not set" ? "Not set (Uncategorised)" : groupName;
+ const scopeLabel = anScope === "hand" ? "Hand cash" : anScope === "bank" ? "Bank" : "Total";
+ const periodLabel = anPeriod === "7" ? "Last 7 days" : anPeriod === "30" ? "Last 30 days" : "All time";
+ showDetailModal(
+  label,
+  scopeLabel + " · " + periodLabel + " · " + matchingEntries.length + (matchingEntries.length === 1 ? " transaction" : " transactions"),
+  body => {
+   const hero = document.createElement("div"); hero.className = "det-hero";
+   const hLbl = document.createElement("span"); hLbl.className = "small"; hLbl.style.margin = "0";
+   hLbl.textContent = kind === "spending" ? "Category spending" : "Category income";
+   const hVal = document.createElement("b"); hVal.className = kind === "spending" ? "out" : "in";
+   hVal.textContent = money(groupTotal);
+   hero.append(hLbl, hVal); body.appendChild(hero);
+
+   const list = document.createElement("div"); list.className = "det-list";
+   matchingEntries.forEach(item => {
+    const row = document.createElement("div"); row.className = "det-list-item";
+    const left = document.createElement("div");
+    const t = document.createElement("div"); t.className = "t"; t.textContent = item.label;
+    const subCat = item.cat && item.cat.includes(CAT_SEP) ? item.cat.slice(item.cat.indexOf(CAT_SEP) + CAT_SEP.length) : "";
+    const m = document.createElement("div"); m.className = "m";
+    m.textContent = new Date(item.t).toLocaleDateString("en-IN", {day:"2-digit", month:"short", year:"numeric"})
+     + " · " + (item.src === "bank" ? "Bank" : "Hand cash")
+     + (subCat ? " · " + subCat : "");
+    left.append(t, m);
+    const a = document.createElement("span"); a.className = "a " + (item.kind === "out" ? "out" : "in");
+    a.textContent = (item.kind === "out" ? "−" : "+") + money(item.amt);
+    row.append(left, a);
+    row.onclick = () => openAnalysisEntryDetail(item, () => openCategoryDrilldown(groupName, groupTotal, kind, matchingEntries));
+    list.appendChild(row);
+   });
+   body.appendChild(list);
+
+   if(groupName !== "Not set"){
+    const jump = document.createElement("button"); jump.type = "button"; jump.className = "btn secondary";
+    jump.style.marginTop = "14px";
+    jump.textContent = "Filter full ledger by “" + groupName + "”";
+    jump.onclick = () => {
+     $("detailDialog").close();
+     $("sumSearch").value = groupName;
+     renderSummarySearch();
+     $("sumSearch").scrollIntoView({behavior:"smooth", block:"center"});
+    };
+    body.appendChild(jump);
+   }
+  }
+ );
+}
+
+function openBankDetail(r, onBack){
+ const d = Number(r["Debit"]) || 0, c = Number(r["Credit"]) || 0, isOut = d > 0;
+ const amt = isOut ? d : c;
+ const dateTxt = r["Transaction Date"] ? fmtDate(r["Transaction Date"]) : (r["Entry Date"] ? "Entered " + fmtDate(r["Entry Date"]) : "No date");
+ showDetailModal(
+  r["Notes"] ? String(r["Notes"]) : (isBank(r) ? "Bank Transaction" : "Manual Bank Entry"),
+  dateTxt + " · " + String(r["Source"] || "Bank"),
+  body => {
+   const hero = document.createElement("div"); hero.className = "det-hero";
+   const hLbl = document.createElement("span"); hLbl.className = "small"; hLbl.style.margin = "0";
+   hLbl.textContent = isOut ? "Money out (Debit)" : "Money in (Credit)";
+   const hVal = document.createElement("b"); hVal.className = isOut ? "out" : "in";
+   hVal.textContent = (isOut ? "−" : "+") + money(amt);
+   hero.append(hLbl, hVal); body.appendChild(hero);
+
+   const grid = document.createElement("div"); grid.className = "det-grid";
+   const addKV = (k, v) => {
+    const box = document.createElement("div"); box.className = "det-kv";
+    const s = document.createElement("span"); s.textContent = k;
+    const b = document.createElement("b"); b.textContent = v || "—";
+    box.append(s, b); grid.appendChild(box);
+   };
+   addKV("Category", r["Category"] ? catLabel(r["Category"]) : "Not set");
+   addKV("Bank Balance", r["Bank Balance"] !== "" && r["Bank Balance"] != null ? money(r["Bank Balance"]) : "—");
+   addKV("Status", r["Match Status"] || (isBank(r) ? "Confirmed by statement" : "Manual only"));
+   addKV("Reference", extractUpiRef(r["Details"], r["Reference No"]) || "—");
+   body.appendChild(grid);
+
+   if(r["Details"]){
+    const raw = document.createElement("div"); raw.className = "det-raw";
+    raw.textContent = String(r["Details"]);
+    body.appendChild(raw);
+   }
+
+   const kids = splitChildren(r["Record ID"]);
+   if(kids.length){
+    const sp = document.createElement("div"); sp.className = "split-preview"; sp.style.marginBottom = "12px";
+    const hd = document.createElement("div"); hd.className = "split-preview-head"; hd.textContent = "Split Breakdown (" + kids.length + " parts)";
+    sp.appendChild(hd);
+    kids.forEach(ch => {
+     const row = document.createElement("div"); row.className = "split-preview-row";
+     const l = document.createElement("span"); l.textContent = (ch["Category"] ? catLabel(ch["Category"]) : "Uncategorised") + (ch["Notes"] ? " · " + ch["Notes"] : "");
+     const b = document.createElement("b"); b.textContent = money(Number(ch["Debit"]) || Number(ch["Credit"]) || 0);
+     row.append(l, b); sp.appendChild(row);
+    });
+    body.appendChild(sp);
+   }
+
+   const acts = document.createElement("div"); acts.className = "det-actions-grid";
+   const btnNote = document.createElement("button"); btnNote.type = "button"; btnNote.className = "btn secondary";
+   btnNote.textContent = r["Notes"] ? "Edit Note" : "Add Note";
+   btnNote.onclick = () => { $("detailDialog").close(); editNote(r); };
+
+   const btnCat = document.createElement("button"); btnCat.type = "button"; btnCat.className = "btn secondary";
+   btnCat.textContent = r["Category"] ? "Change Category" : "Set Category";
+   btnCat.onclick = () => { $("detailDialog").close(); editCategory(r); };
+   acts.append(btnNote, btnCat);
+
+   if(isBank(r) && d > 0){
+    const btnSplit = document.createElement("button"); btnSplit.type = "button"; btnSplit.className = "btn secondary";
+    btnSplit.textContent = kids.length ? "Edit Split" : "Split Payment";
+    btnSplit.onclick = () => { $("detailDialog").close(); openSplitDialog(r); };
+    acts.appendChild(btnSplit);
+   }
+
+   const btnTab = document.createElement("button"); btnTab.type = "button"; btnTab.className = "btn secondary";
+   btnTab.textContent = "Locate in Bank Tab";
+   btnTab.onclick = () => {
+    $("detailDialog").close();
+    $("search").value = r["Notes"] || extractUpiRef(r["Details"], r["Reference No"]) || String(r["Details"] || "").slice(0, 24);
+    render(); setTab("bank");
+   };
+   acts.appendChild(btnTab);
+   body.appendChild(acts);
+  },
+  onBack
+ );
+}
+
+function openCashDetail(e, runningBal, onBack){
+ const k = cashKind(e["Type"]), isOut = k === "out";
+ showDetailModal(
+  e["Note"] ? String(e["Note"]) : CASH_LABEL[k],
+  (e["Date"] ? fmtDate(e["Date"]) : "No date") + " · Hand cash",
+  body => {
+   const hero = document.createElement("div"); hero.className = "det-hero";
+   const hLbl = document.createElement("span"); hLbl.className = "small"; hLbl.style.margin = "0";
+   hLbl.textContent = CASH_LABEL[k];
+   const hVal = document.createElement("b"); hVal.className = isOut ? "out" : "in";
+   hVal.textContent = (isOut ? "−" : "+") + money(e["Amount"]);
+   hero.append(hLbl, hVal); body.appendChild(hero);
+
+   const grid = document.createElement("div"); grid.className = "det-grid";
+   const addKV = (lbl, val) => {
+    const box = document.createElement("div"); box.className = "det-kv";
+    const s = document.createElement("span"); s.textContent = lbl;
+    const b = document.createElement("b"); b.textContent = val || "—";
+    box.append(s, b); grid.appendChild(box);
+   };
+   addKV("Category", k === "transfer" ? "ATM / Bank Transfer" : (e["Category"] ? catLabel(e["Category"]) : "Not set"));
+   addKV("Running Cash Balance", runningBal != null ? money(runningBal) : money(cashTotal()));
+   body.appendChild(grid);
+
+   const acts = document.createElement("div"); acts.className = "det-actions-grid";
+   if(k !== "transfer"){
+    const btnCat = document.createElement("button"); btnCat.type = "button"; btnCat.className = "btn secondary";
+    btnCat.textContent = e["Category"] ? "Change Category" : "Set Category";
+    btnCat.onclick = () => {
+     $("detailDialog").close();
+     openCatPicker(e["Category"], e["Note"] ? String(e["Note"]) : "Hand cash entry", v => { e["Category"] = v; markDirty(); render(); });
+    };
+    acts.appendChild(btnCat);
+   }
+   const btnTab = document.createElement("button"); btnTab.type = "button"; btnTab.className = "btn secondary";
+   btnTab.textContent = "Locate in Hand Cash";
+   btnTab.onclick = () => {
+    $("detailDialog").close();
+    if($("cashSearch")) $("cashSearch").value = e["Note"] || String(e["Amount"]);
+    render(); setTab("cash");
+   };
+   acts.appendChild(btnTab);
+   body.appendChild(acts);
+  },
+  onBack
+ );
+}
+
+// Wire Balance cards & Analysis stat boxes for instant one-tap navigation
+(() => {
+ const handCard = $("handBal") && $("handBal").closest(".fig");
+ if(handCard){ handCard.classList.add("bal-card-link"); handCard.title = "Open Hand cash ledger"; handCard.onclick = () => setTab("cash"); }
+ const bankCard = $("bankBal") && $("bankBal").closest(".fig");
+ if(bankCard){ bankCard.classList.add("bal-card-link"); bankCard.title = "Open Bank transactions"; bankCard.onclick = () => setTab("bank"); }
+ const maxBox = $("anMax") && $("anMax").parentElement;
+ if(maxBox){
+  maxBox.classList.add("an-stat-link");
+  maxBox.title = "Inspect largest spend";
+  maxBox.onclick = () => {
+   const ents = anEntries(anScope), rg = anRange(anPeriod, ents);
+   const outs = ents.filter(e => e.t >= rg.from && e.t <= rg.to && e.kind === "out" && !e.adj).sort((a,b) => b.amt - a.amt);
+   if(outs.length) openAnalysisEntryDetail(outs[0]);
+  };
+ }
+ const csTopBox = $("csTop") && $("csTop").parentElement;
+ if(csTopBox){
+  csTopBox.classList.add("an-stat-link");
+  csTopBox.onclick = () => { const first = $("csList").querySelector("li"); if(first) first.click(); };
+ }
+ const incTopBox = $("incTop") && $("incTop").parentElement;
+ if(incTopBox){
+  incTopBox.classList.add("an-stat-link");
+  incTopBox.onclick = () => { const first = $("incList").querySelector("li"); if(first) first.click(); };
+ }
+})();
 
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 

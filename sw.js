@@ -1,4 +1,4 @@
-const CACHE = "ganech-v3";
+const CACHE = "ganech-v5";
 const ASSETS = [
   "./",
   "./index.html",
